@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #202228;
+  color: hsla(0, 0%, 100%, 0.8);
+  font-family: "Poppins", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5 {
+  font-weight: 500;
+}
+
+/* Portrait scroll mode: allow document-level scrolling for native mobile browser UI */
+html.portrait-scroll,
+html.portrait-scroll body {
+  overflow: visible;
+  overflow-x: hidden;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Fade in + slide up animation (triggered by IntersectionObserver) */
+.fade-in-view {
+  opacity: 0;
+  transform: translateY(30px);
+  width: 100%;
+}
+
+.fade-in-view.visible {
+  animation: fadeSlideUp 0.7s ease-out both;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

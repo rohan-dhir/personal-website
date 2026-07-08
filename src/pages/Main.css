@@ -1,0 +1,216 @@
+/* Skip to content link for keyboard navigation */
+.skip-to-content {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #01b159;
+  color: #fff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0 0 0.5rem 0.5rem;
+  text-decoration: none;
+  font-weight: 500;
+  z-index: 9999;
+  transition: top 0.3s ease;
+}
+
+.skip-to-content:focus {
+  top: 0;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* App wrapper */
+.App {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Portrait mode: allow document-level scrolling for native mobile browser UI */
+.App.portrait-mode {
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+}
+
+/* ========================================
+   HORIZONTAL SCROLL MODE (Desktop/Landscape)
+   ======================================== */
+
+.horizontal-scroll-container {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: 100vh;
+  width: 100vw;
+
+  /* Enable native touch scrolling */
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+
+  /* Hide scrollbar but keep functionality */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+.horizontal-scroll-container::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Horizontal scroll sections */
+.landscape-mode .scroll-section {
+  flex: 0 0 100vw;
+  min-width: 100vw;
+  width: 100vw;
+  height: 100vh;
+
+  /* Override the default section margin from index.css */
+  margin-top: 0 !important;
+
+  /* Center content vertically */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  /* Allow sections to have internal scrolling if needed */
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  /* Hide scrollbar but keep functionality */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+.landscape-mode .scroll-section::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* ========================================
+   VERTICAL SCROLL MODE (Portrait/Mobile)
+   ======================================== */
+
+.vertical-scroll-container {
+  display: flex;
+  flex-direction: column;
+  overflow-y: visible;
+  overflow-x: hidden;
+  height: auto;
+  min-height: 100vh;
+  width: 100vw;
+}
+
+/* Vertical scroll sections */
+.scroll-section-vertical {
+  flex: 0 0 auto;
+  min-height: 100vh;
+  width: 100vw;
+
+  /* Override the default section margin from index.css */
+  margin-top: 0 !important;
+
+  /* Center content */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  /* Allow internal content to overflow if needed */
+  overflow-x: hidden;
+}
+
+/* Footer section - special styling */
+.scroll-section-footer {
+  justify-content: center;
+  align-items: center;
+}
+
+/* Ensure content within sections can stretch appropriately */
+.scroll-section > * {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* ========================================
+   RESPONSIVE TYPOGRAPHY
+   ======================================== */
+
+/* Let browser defaults handle heading sizes (matches old repo) */
+
+/* ========================================
+   TOUCH-FRIENDLY TARGETS
+   ======================================== */
+
+/* Ensure minimum tap target size for all interactive elements */
+.portrait-mode button,
+.portrait-mode a,
+.portrait-mode [role="button"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* ========================================
+   PORTRAIT/MOBILE SPECIFIC STYLES
+   ======================================== */
+
+.portrait-mode {
+  /* Allow natural vertical scrolling */
+}
+
+/* Adjust sections for better mobile viewing */
+.portrait-mode .scroll-section-vertical {
+  padding: 2rem 1rem;
+  min-height: 100vh;
+  height: auto;
+}
+
+/* Projects section can grow beyond viewport to show all projects */
+.portrait-mode #projects.scroll-section-vertical {
+  min-height: auto;
+  justify-content: flex-start;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  overflow: visible;
+}
+
+/* First section doesn't need top padding in mobile */
+.portrait-mode #home.scroll-section-vertical {
+  padding-top: 1rem;
+  min-height: 100vh;
+  height: 100vh;
+}
+
+/* Ensure home content fills viewport in portrait */
+.portrait-mode .home-section {
+  min-height: 100%;
+  height: 100%;
+}
+
+/* Footer section specific mobile styling */
+.portrait-mode .scroll-section-footer {
+  min-height: auto;
+  padding: 3rem 1rem;
+}
+
+/* ========================================
+   LANDSCAPE/DESKTOP SPECIFIC STYLES
+   ======================================== */
+
+.landscape-mode {
+  /* Horizontal scroll mode enabled via container */
+}
+
+/* ========================================
+   REDUCED MOTION SUPPORT
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
