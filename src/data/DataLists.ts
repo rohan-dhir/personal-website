@@ -234,7 +234,7 @@ export interface Experience {
 export const ExperienceList: Experience[] = [
   {
     id: 1,
-    title:"Business Systems Analyst | Scotiabank",
+    title:"Business Systems Analyst - Scotiabank",
     description: "March 2022 - Present",
     icon:exp1.src
   },
