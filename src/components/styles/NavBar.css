@@ -2,49 +2,257 @@
     background: rgba(0, 0, 0, 0.3) !important;
     width: max-content !important;
     display: block !important;
-    padding: 0.7rem 1.7rem !important;
-    z-index: 16 !important;
+    padding: 0.4rem 1rem !important;
+    z-index: 100 !important;
     position: fixed !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
     bottom: 2rem !important;
     display: flex !important;
-    gap:0.8rem !important;
+    gap: 0.9rem !important;
     border-radius: 3rem !important;
     backdrop-filter: blur(15px) !important;
+    /* Allow indicator to overflow */
+    overflow: visible !important;
+}
+
+/* Liquid indicator - the animated green circle */
+.nav-indicator {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    background: #01b159;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: left 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+                top 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Liquid animation when moving */
+.nav-indicator.animating {
+    animation: liquid-morph 0.5s ease-in-out;
+}
+
+@keyframes liquid-morph {
+    0% {
+        border-radius: 50%;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    25% {
+        border-radius: 45% 55% 55% 45% / 55% 45% 55% 45%;
+        transform: translate(-50%, -50%) scale(1.1, 0.9);
+    }
+    50% {
+        border-radius: 55% 45% 45% 55% / 45% 55% 45% 55%;
+        transform: translate(-50%, -50%) scale(0.95, 1.05);
+    }
+    75% {
+        border-radius: 48% 52% 52% 48% / 52% 48% 52% 48%;
+        transform: translate(-50%, -50%) scale(1.02, 0.98);
+    }
+    100% {
+        border-radius: 50%;
+        transform: translate(-50%, -50%) scale(1);
+    }
 }
 
 .nav-link {
     background: transparent !important;
-    padding:1.1rem !important;
+    padding: 0.9rem !important;
     border-radius: 50% !important;
     display: flex !important;
-    color: hsla(0,0%,100%,.8) !important;
-    font-size: 1.3rem !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: hsla(0, 0%, 100%, .7) !important;
+    font-size: 1.35rem !important;
+    border: none !important;
+    outline: none !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s ease, transform 0.2s ease !important;
 }
 
 .nav-link:hover {
-    background:rgba(0, 0, 0, 0.3) !important;
-    color: #07aadb !important;
-    cursor: pointer;
-    transition: all .3s ease 0s !important;
-    text-decoration: none !important;
+    color: #fff !important;
+    transform: scale(1.1);
 }
 
-.nav-link.active{
-    background: #01b159 !important;
-    color: hsla(0,0%,100%,.8) !important;
-    transition: all .3s ease .17s !important;
-    text-decoration: none !important;
+
+.nav-link.active {
+    color: #f1bc5a !important;
+    background: transparent !important;
 }
 
+/* Icon sizing */
+.nav-link svg {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+/* ========================================
+   PORTRAIT/MOBILE MODE
+   ======================================== */
+
+.navigation-bar-portrait {
+    bottom: auto !important;
+    top: 87% !important;
+}
+
+.navigation-bar-portrait .nav-indicator {
+    width: 65px;
+    height: 65px;
+}
+
+.navigation-bar-portrait .nav-link {
+    padding: 0.9rem !important;
+    font-size: 1.3rem !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+}
+
+.navigation-bar-portrait .nav-link svg {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+/* ========================================
+   RESPONSIVE BREAKPOINTS
+   ======================================== */
+
+/* Tablet */
+@media only screen and (max-width: 768px) {
+    .navigation-bar {
+        padding: 0.5rem 1.2rem !important;
+        gap: 0.9rem !important;
+        bottom: 1.5rem !important;
+    }
+
+    .nav-indicator {
+        width: 52px;
+        height: 52px;
+    }
+
+    .nav-link {
+        padding: 0.9rem !important;
+        font-size: 1.35rem !important;
+        min-width: 46px !important;
+        min-height: 46px !important;
+    }
+
+    .nav-link svg {
+        width: 1.35rem;
+        height: 1.35rem;
+    }
+}
+
+/* Small mobile screens */
+@media only screen and (max-width: 480px) {
+    .navigation-bar {
+        padding: 0.45rem 1rem !important;
+        gap: 0.35rem !important;
+        bottom: 1rem !important;
+    }
+
+    .nav-indicator {
+        width: 48px;
+        height: 48px;
+    }
+
+    .nav-link {
+        padding: 0.8rem !important;
+        font-size: 1.25rem !important;
+        min-width: 42px !important;
+        min-height: 42px !important;
+    }
+
+    .nav-link svg {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+}
+
+/* Extra small screens */
 @media only screen and (max-width: 389px) {
     .navigation-bar {
-        width:270px !important;
-        padding: 0.7rem 0rem !important;
-        gap:0.2rem !important;
+        padding: 0.4rem 0.8rem !important;
+        gap: 0.25rem !important;
     }
+
+    .nav-indicator {
+        width: 44px;
+        height: 44px;
+    }
+
     .nav-link {
-        font-size: 1rem !important;
+        padding: 0.7rem !important;
+        font-size: 1.15rem !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+    }
+
+    .nav-link svg {
+        width: 1.15rem;
+        height: 1.15rem;
+    }
+}
+
+/* Very small screens (iPhone SE, etc.) */
+@media only screen and (max-width: 320px) {
+    .navigation-bar {
+        padding: 0.35rem 0.6rem !important;
+        gap: 0.15rem !important;
+    }
+
+    .nav-indicator {
+        width: 40px;
+        height: 40px;
+    }
+
+    .nav-link {
+        padding: 0.6rem !important;
+        font-size: 1.05rem !important;
+        min-width: 36px !important;
+        min-height: 36px !important;
+    }
+
+    .nav-link svg {
+        width: 1.05rem;
+        height: 1.05rem;
+    }
+}
+
+/* ========================================
+   PORTRAIT MODE OVERRIDES FOR ALL SIZES
+   ======================================== */
+
+.navigation-bar-portrait {
+    bottom: auto !important;
+    top: 87% !important;
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-indicator {
+        transition: left 0.2s ease, top 0.2s ease;
+    }
+
+    .nav-indicator.animating {
+        animation: none;
+    }
+
+    .nav-link {
+        transition: color 0.1s ease !important;
+    }
+
+    .nav-link:hover {
+        transform: none;
     }
 }
