@@ -177,7 +177,7 @@ export const ProjectList: Project[] = [
     title: "iOS & Android Games",
     description: "Multiple mobile games developed and published over the years.",
     content: [
-      { type: 'text', value: "A series of indie game projects built and published during studies as side projects starting in 2014." },
+      { type: 'text', value: "A series of indie games built and published during my studies starting in 2014." },
       { type: 'subheading', value: "Drop of Faith (2014)", children: [
         { type: 'text', value: "Inspired by Flappy Bird, Drop of Faith was a twist on the endless runner concept where the iPhone's gyroscope replaced tap input to move the player on screen and dodge obstacles. Built with  Objective-C and published to the iOS App Store, the game eventually accumulated over 10K+ downloads worldwide." },
       ]},
